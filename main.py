@@ -18,8 +18,8 @@ import json
 import sys
 
 LAMPORTS = 1_000_000_000
-STAKE = 20_000_000            # 0.02 SOL per coin: fees punish size
-MIN_STAKE = 20_000_000        # never buy less than 0.02 SOL
+STAKE = 100_000_000           # 0.1 SOL per coin
+MIN_STAKE = 100_000_000           # 0.1 SOL per coin
 MAX_POSITIONS = 5
 MAX_ORDERS = 16
 MAX_COINS = 30                # just past the 20-coin guardrail
