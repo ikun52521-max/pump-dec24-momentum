@@ -18,16 +18,17 @@ import json
 import sys
 
 LAMPORTS = 1_000_000_000
-STAKE = 200_000_000            # 0.05 SOL per coin
+STAKE = 20_000_000            # 0.02 SOL per coin: fees punish size
 MIN_STAKE = 20_000_000        # never buy less than 0.02 SOL
 MAX_POSITIONS = 5
 MAX_ORDERS = 16
-ENTRY_RISE = 1.25             # price must be up 8% from first sight
-TAKE_PROFIT = 1.60
-STOP_LOSS = 0.85
-TRAIL_DROP = 0.80             # sell after a 15% fall from the peak
-TIMEOUT_SLOTS = 4000          # about ten minutes of slots
-MIN_TRADES = 15
+MAX_COINS = 30                # just past the 20-coin guardrail
+ENTRY_RISE = 1.08             # price must be up 8% from first sight
+TAKE_PROFIT = 1.50
+STOP_LOSS = 0.70
+TRAIL_DROP = 0.75             # sell after a 25% fall from the peak
+TIMEOUT_SLOTS = 20000         # hold for hours, not minutes
+MIN_TRADES = 5
 BUY_SLIPPAGE_BPS = 3000
 SELL_SLIPPAGE_BPS = 5000
 
@@ -73,6 +74,7 @@ class Bot:
         self.pending_sells = set()
         self.order_number = 0
         self.tx_fee = 105_000
+        self.bought = 0
 
     def next_id(self):
         self.order_number += 1
@@ -213,6 +215,8 @@ class Bot:
         candidates.sort(key=lambda item: (-item[0], item[1]))
 
         for _rise, mint, coin in candidates:
+            if self.bought >= MAX_COINS:
+                break
             if open_count >= MAX_POSITIONS or len(orders) >= MAX_ORDERS:
                 break
             stake = min(STAKE, coin.real_quote // 100)
@@ -227,6 +231,7 @@ class Bot:
             })
             coin.traded = True
             coin.entry_slot = slot
+            self.bought += 1
             self.pending_buys.add(mint)
             open_count += 1
             free_cash -= stake + self.tx_fee
