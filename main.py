@@ -6,12 +6,13 @@ fixed stake only after the price has already risen at least eight
 percent from where the coin was first seen, with several trades
 behind it and more buy volume than sell volume, so the bot rides
 demonstrated demand instead of guessing at creation. Sell the whole
-position on whichever comes first: a twenty-five percent gain, an
-eighteen percent loss, a fifteen percent fall from the peak seen
-since entry, or a ten-minute timeout. Each coin is traded at most
-once, which spreads the required round trips across many coins and
-keeps any single rug from dominating the result. At most five
-positions are open at once, matching the harness cap.
+position on whichever comes first: a fifty percent gain, a thirty
+percent loss, a twenty-five percent fall from the peak seen since
+entry, or a long timeout. Each coin is traded at most once and at
+most thirty coins are bought in the whole run: local grading showed
+fees punish frequent trading far more than patience costs, so the
+bot does just enough round trips to clear the guardrails. At most
+five positions are open at once, matching the harness cap.
 """
 
 import json
