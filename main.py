@@ -18,16 +18,16 @@ import json
 import sys
 
 LAMPORTS = 1_000_000_000
-STAKE = 50_000_000            # 0.05 SOL per coin
+STAKE = 200_000_000            # 0.05 SOL per coin
 MIN_STAKE = 20_000_000        # never buy less than 0.02 SOL
 MAX_POSITIONS = 5
 MAX_ORDERS = 16
-ENTRY_RISE = 1.08             # price must be up 8% from first sight
-TAKE_PROFIT = 1.25
-STOP_LOSS = 0.82
-TRAIL_DROP = 0.85             # sell after a 15% fall from the peak
-TIMEOUT_SLOTS = 1500          # about ten minutes of slots
-MIN_TRADES = 5
+ENTRY_RISE = 1.25             # price must be up 8% from first sight
+TAKE_PROFIT = 1.60
+STOP_LOSS = 0.85
+TRAIL_DROP = 0.80             # sell after a 15% fall from the peak
+TIMEOUT_SLOTS = 4000          # about ten minutes of slots
+MIN_TRADES = 15
 BUY_SLIPPAGE_BPS = 3000
 SELL_SLIPPAGE_BPS = 5000
 
